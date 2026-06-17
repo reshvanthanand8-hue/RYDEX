@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>CARS.RYDEX</title>
+</head>
+<body>
+   <div class="top-bar">
+    <div class="top">
+<h3>AVAILABLE CARS</h3>
+    </div>
+ <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search cars...">
+   <button onclick="searchcars()"><i class="fa fa-search"></i></button>
+</div>
+</div>
+
+<div class="grid">
+        <div class="cars-on-rent">
+            <img src="images/BMW M3E30.jpg">
+            <p><b>BMW M3E30</b></p>
+            <div class="price">₹12000 / hour</div>
+              <div class="book">
+                <button onclick="openform('BMW M3E30',12000)">Book Now</button>
+              </div>
+        </div>
+              <div class="cars-on-rent">
+            <img src="images/PORSCHE 911.jpg">
+            <p><b>PORSCHE 911</b></p>
+            <div class="price">₹15000 / hour</div>
+              <div class="book">
+                <button onclick="openform('PORSCHE 911',15000)">Book Now</button>
+              </div>
+              </div>
+ <div class="cars-on-rent">
+            <img src="images/Mustang GT Dark Edition.jpg">
+            <p><b>MUSTANG</b></p>
+            <div class="price">₹18000 / hour</div>
+              <div class="book">
+                <button onclick="openform('MUSTANG',18000)">Book Now</button>
+              </div>
+ </div>
+ <div class="cars-on-rent">
+            <img src="images/CHALLENGER.jpg">
+            <p><b>DODGE CHALLENGER</b></p>
+            <div class="price">₹19000 / hour</div>
+              <div class="book">
+                <button onclick="openform('DODGE CHALLENGER',19000)">Book Now</button>
+              </div>
+ </div>
+ <div class="cars-on-rent">
+            <img src="images/BMW M4 Black.jpg">
+            <p><b> BMW M4</b></p>
+            <div class="price">₹20000 / hour</div>
+              <div class="book">
+                <button onclick="openform(' BMW M4',20000)">Book Now</button>
+              </div>
+ </div>
+ <div class="cars-on-rent">
+            <img src="images/Koenigsegg agera.jpg">
+            <p><b>KONIGSEGG AGERA</b></p>
+            <div class="price">₹25000 / hour</div>
+              <div class="book">
+                <button onclick="openform('KONIGSEGG AGERA',25000)">Book Now</button>
+              </div>
+ </div>
+</div>
+ <div id="popup" class="popup">
+    <div class="popup_content">
+        <h2>BooK NoW </h2>
+         <h2 id="car"></h2>
+         <h2 id="price"></h2>
+         <h3 id="Total"></h2>
+            <form id="bookingForm">
+        <input type="text" placeholder="enter your name"><br><br>
+        <input id="hours" type="number" placeholder="no of hours"><br><br>
+        </form>
+        <button onclick="Totalprice()">submit</button>
+    </div>
+   </div>
+    
+<style>
+  .top-bar{
+    display:flex;
+    align-items:center;
+    padding:20px 30px;
+    gap: 20px;
+}
+        .top{
+    font-family: system-ui;
+    color: rgb(236, 247, 244);
+}
+body{
+    margin:0;
+    background-image:url("images/CBG.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    min-height:100vh;
+}
+.grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:20px;
+    padding:20px;
+}
+.cars-on-rent img{
+    width:300px;
+    height:300px;
+    border-radius:15px;
+    transition:all 0.3s ease;
+    
+}
+.cars-on-rent img:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #d8d0d0;
+}
+.cars-on-rent{
+ text-align: center;
+ color: aliceblue;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.price{
+    opacity:0;
+    transition:all 0.3s ease;
+    color:#c4d9e1;
+    font-weight:bold;
+    font-size:20px;
+    margin-top:10px;
+}
+.cars-on-rent:hover .price{
+opacity: 1;
+}
+.book{
+    opacity: 0;
+    transition:all 0.3s ease;
+
+}
+.cars-on-rent:hover .book{
+    opacity: 1;
+}
+.popup{
+    display:none;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(17, 17, 17, 0.7);
+}
+
+.popup_content{
+    background:rgb(37, 34, 34);
+    width:300px;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+color: #978b8c;
+    position:absolute;
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+}
+.search-box{
+    display:flex;
+    gap:10px;
+    
+}
+
+.search-box input{
+    height:25px;
+padding:0 10px;
+    width:250px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+   
+}
+
+.search-box button{
+    padding:0px 10px;
+    height: 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#060707;
+    color:white;
+    font-size:18px;
+
+}
+.popup_content input{
+    width:80%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #978b8c;
+      background-color: #978b8c;
+      color: #fefefe;
+    }
+.popup_content button{
+    background:#978b8c;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.book button{
+    background:linear-gradient(135deg,#675e5e,#0c0c0c);
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.book button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(248, 56, 88, 0.4);
+}
+
+.book button:active{
+    transform:scale(0.95);
+}
+</style>
+<script>
+ let Selectedprice =0;
+       function openform(car, price){
+        Selectedprice=price;
+        document.getElementById("car").innerText = car;
+        document.getElementById("price").innerText = '₹' + price + ' / hour';
+        document.getElementById("popup").style.display = "block";
+}
+
+function Totalprice(){
+     let hours = document.getElementById("hours").value;
+     let Total = Selectedprice*hours;
+     alert("Total Amount: ₹" + Total);
+     document.getElementById("bookingForm").reset();
+    document.getElementById("popup").style.display = "none";
+}
+function searchcars(){
+    let input = document.getElementById("searchInput").value.toLowerCase();
+
+    let cars = document.querySelectorAll(".cars-on-rent");
+
+    cars.forEach(function(car){
+        let carName = car.innerText.toLowerCase();
+
+        if(carName.includes(input)){
+            car.style.display = "block";
+        } else {
+            car.style.display = "none";
+        }
+    });
+}
+</script>
+</body>
+</html>

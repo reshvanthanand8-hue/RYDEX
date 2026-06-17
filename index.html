@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>RYDEX.com</title>
+</head>
+<body>
+  <div class="header">
+    
+    <div class="top-row">
+        <div class="name">
+            <h1>RYDEX</h1>
+        </div>
+
+        <div class="menu-icon">
+            <h1>☰</h1>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2><b>Ride Beyond Limits</b></h2>
+    </div>
+
+</div>
+  
+  
+                
+          <div class="mc"><h2><b>Explore Rydex</b></h2></div>
+          
+        <center> 
+           <select onchange="gotopage(this.value)">
+             <option value="">Select Vehicle</option>
+           <option value="BIKES.html">BIKES</option>
+           <option value="CARS.html">CARS</option>
+           </select>
+        </center>
+        <footer>
+          <p>📍 Chennai | 📞 8015354411</p>
+        </footer>
+              
+           <script>
+
+           
+            function gotopage(url){
+            if (url){
+                 window.location.href = url;
+                }
+            }
+           </script>
+      <style>
+        .header{
+    padding:20px 30px;
+}
+
+.top-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.name{
+    color:#b3a7a7;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-style: italic;
+    padding-left:20px;
+}
+
+.menu-icon{
+    color:#d3dcd6;
+    cursor:pointer;
+    padding-right:20px;
+    transition:0.3s;
+}
+
+.menu-icon:hover{
+    color:#cb2929;
+    transform:scale(1.1);
+    transform-style: initial;
+}
+
+.card{
+    text-align:center;
+    margin-top:20px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-style: italic;
+    color:#b3a7a7;
+}
+ body {
+    margin: 0;
+    background-image: url("images/BG.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+  h2{
+    color:#b3a7a7;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-style: italic;
+  }
+
+footer{
+    text-align:center;
+   padding-top: 370px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-style: italic;
+    color:rgb(248, 241, 241);
+   
+}
+  
+ 
+select{
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    font-weight: bold;
+    margin-top:10px;
+    border: 2px solid #2f3233;
+    height: 45px;
+    font-size: 14px;
+    background-color: black;
+    color: rgb(148, 132, 132);
+    transition:0.3s;
+    box-shadow: 0 0 8px rgba(228, 31, 77, 0.4);
+}
+select:hover{
+  transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(207, 15, 15, 0.4);
+}
+option{
+    background-color: #334155;
+    color: white;
+}
+  
+  .mc{
+    text-align: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-style: italic;
+    text-decoration: wavy;
+    color: rgb(231, 236, 240);
+  }
+</style>
+</body>
+</html>
